@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, CATEGORIES } from '../consts';
+---
+
+<BaseLayout title="페이지를 찾을 수 없습니다" description="요청하신 주소의 페이지가 없습니다." path="/404/">
+  <section class="wrap narrow" style="padding: 64px 0;">
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p>주소가 바뀌었거나 삭제된 페이지입니다. 아래에서 찾으시는 내용을 골라 주세요.</p>
+    <ul>
+      <li><a href="/">처음으로</a></li>
+      <li><a href="/posts/">질문별 글 모음</a></li>
+      {Object.entries(CATEGORIES).map(([key, label]) => <li><a href={`/posts/#${key}`}>{label}</a></li>)}
+    </ul>
+    <p><a class="btn btn-primary" href={`tel:${SITE.phone}`} data-track="call_click" data-place="404">{SITE.phone}</a></p>
+  </section>
+</BaseLayout>

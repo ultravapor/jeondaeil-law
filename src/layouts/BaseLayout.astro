@@ -1,6 +1,9 @@
 ---
 import { SITE, NAV } from '../consts';
 import Analytics from '@vercel/analytics/astro';
+// 글꼴은 외부 CDN 대신 사이트 안에서 제공합니다 (CDN CSS가 첫 화면 렌더를 막아 모바일 LCP가 늦어졌음).
+// 글자 범위별로 쪼갠 파일이라 화면에 쓰인 글자의 파일만 받습니다.
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '../styles/global.css';
 
 interface Props {
@@ -117,11 +120,6 @@ const graph = {
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
-    />
 
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     {jsonLd.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} />)}
